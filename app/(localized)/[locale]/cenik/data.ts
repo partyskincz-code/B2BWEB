@@ -54,8 +54,8 @@ export const cenikSk: CenikData = {
   ],
   dalsiTitul: "Samolepky a tlačoviny",
   dalsi: [
-    { produkt: "Samolepky, PVC s tvarovým orezom", cena: "2,05 € / hárok A5", minimum: "od 100 hárkov", pozn: "Rez kopíruje presný obrys motívu, odolná plastová fólia, vodeodolná a UV stála. Vyberte si ju, keď má samolepka vyzerať prémiovo a vydržať na fľaši, notebooku alebo helme. Výroba 4 až 5 pracovných dní od odsúhlasenia podkladov." },
-    { produkt: "Samolepky, papier s pravidelným tvarom", cena: "1,05 € / hárok A4", minimum: "A5 za 0,75 €, od 100 hárkov", pozn: "Rovný rez na obdĺžničky 80 × 47 mm, 12 kusov na hárku A4 a 6 na A5, teda od 0,09 € za samolepku. Vyberte si ju, keď ide hlavne o počet kusov a cenu a neprekáža vám okraj okolo motívu. Výroba 3 až 4 pracovné dni." },
+    { produkt: "Samolepky, PVC s tvarovým orezom", cena: "2,35 € / hárok A4", minimum: "pri 200 hárkoch, A5 za 2,05 €", pozn: "Biela samolepiaca PVC fólia, jednostranná plnofarebná tlač CMYK, rez kopíruje presný obrys každého motívu. Cena za hárok klesá s rastúcim nákladom, pretože príprava rezacích ciest sa rozpustí do väčšieho počtu hárkov. Grafická príprava v cene. Výroba 6 až 7 pracovných dní od odsúhlasenia podkladov." },
+    { produkt: "Samolepky, papier s pravidelným tvarom", cena: "1,05 € / hárok A4", minimum: "A5 za 0,75 €", pozn: "Rovný rez na obdĺžničky 80 × 47 mm, 12 kusov na hárku A4 a 6 na A5, teda od 0,09 € za samolepku. Lacnejšia varianta, okolo motívu zostáva okraj. Cena za hárok klesá s rastúcim nákladom. Výroba 3 až 4 pracovné dni." },
     { produkt: "Tlačoviny, pohľadnice, pozvánky, vizitky", cena: "0,35 až 0,65 € / ks", minimum: "od 1 ks", pozn: "Profesionálny papier, plnofarebná tlač." },
     { produkt: "Kompletné riešenie pre akciu", cena: "individuálne", minimum: "podľa rozsahu", pozn: "Balík tetovačiek, samolepiek a tlačovín v jednom štýle." },
   ],
@@ -155,8 +155,8 @@ export const cenikEn: CenikData = {
   ],
   dalsiTitul: "Stickers and print materials",
   dalsi: [
-    { produkt: "Stickers, PVC die cut to shape", cena: "2,05 € / A5 sheet", minimum: "from 100 sheets", pozn: "The cut follows the exact outline of the motif on durable plastic film, waterproof and UV stable. Choose this when the sticker has to look premium and survive on a bottle, a laptop or a helmet. Production 4 to 5 working days from artwork approval." },
-    { produkt: "Stickers, paper in a regular shape", cena: "1,05 € / A4 sheet", minimum: "A5 at 0,75 €, from 100 sheets", pozn: "Straight cut into 80 × 47 mm rectangles, 12 pieces per A4 sheet and 6 per A5, so from 0,09 € per sticker. Choose this when quantity and price matter most and a margin around the motif is fine. Production 3 to 4 working days." },
+    { produkt: "Stickers, PVC die cut to shape", cena: "2,35 € / A4 sheet", minimum: "at 200 sheets, A5 at 2,05 €", pozn: "White self-adhesive PVC film, single-sided full colour CMYK print, the cut follows the exact outline of every motif. The price per sheet falls as the run grows, because preparing the cutting paths is spread over more sheets. Artwork preparation included. Production 6 to 7 working days from artwork approval." },
+    { produkt: "Stickers, paper in a regular shape", cena: "1,05 € / A4 sheet", minimum: "A5 at 0,75 €", pozn: "Straight cut into 80 × 47 mm rectangles, 12 pieces per A4 sheet and 6 per A5, so from 0,09 € per sticker. The cheaper option, a margin stays around the motif. The price per sheet falls as the run grows. Production 3 to 4 working days." },
     { produkt: "Print materials, postcards, invitations, business cards", cena: "0,35 to 0,65 € / pc", minimum: "from 1 pc", pozn: "Professional paper stock, full colour printing." },
     { produkt: "Complete solution for an event", cena: "individual", minimum: "by scope", pozn: "Tattoos, stickers and print materials in one consistent style." },
   ],
