@@ -40,13 +40,13 @@ export default function Navigation() {
       ? [
           "Vianočné večierky sa plánujú teraz",
           "Tetovačky s vašou vlastnou hláškou",
-          "Výrobu na december zadávajte do konca novembra",
+          "Vianočné termíny ešte stíhame, ozvite sa",
           "Kusové tetovačky od 0,15 € za kus",
         ]
       : [
           "Vánoční večírky se plánují teď",
           "Tetovačky s vaší vlastní hláškou",
-          "Výrobu na prosinec zadávejte do konce listopadu",
+          "Vánoční termíny ještě stíháme, ozvěte se",
           "Kusové tetovačky od 3 Kč za kus",
         ];
 
