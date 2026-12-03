@@ -363,6 +363,7 @@ export default function HomePage() {
     { name: "Ababu", url: "https://www.ababu.cz" },
     { name: "Aquacentrum Teplice", url: "https://www.aquacentrum-teplice.cz" },
     { name: "Triple Fingers", url: "https://triplefingers.sk" },
+    { name: "Dětská akademie Madlenka", url: "https://www.centrum-madlenka.cz" },
     { name: "Gepard Express", url: "https://uzkokolejky.cz" },
     { name: "HK Mladí Draci Šumperk", url: "https://www.hkmdsumperk.cz" },
     { name: "Záchranná stanice Vydra", url: "https://www.ekocentrumvydra.cz" },

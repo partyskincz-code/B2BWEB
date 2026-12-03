@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/tetovacky-na-veletrh`, lastModified: D.prilezitosti, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/tetovacky-na-festival`, lastModified: D.noveLandingy, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/tetovacky-pro-skoly`, lastModified: D.prilezitosti, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/tetovacky-pro-detske-herny`, lastModified: D.prilezitosti, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/tetovacky-na-firemni-vecirek`, lastModified: D.prilezitosti, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/tetovacky-pro-muzea-a-pamatky`, lastModified: D.noveLandingy, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/velkoobjemova-vyroba-tetovacek`, lastModified: D.noveLandingy, changeFrequency: "monthly", priority: 0.9 },

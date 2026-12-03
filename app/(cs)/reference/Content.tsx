@@ -225,6 +225,7 @@ export default function ReferencePage() {
     { name: "FURIOSA®", url: "https://furiosa.cz" },
     { name: "Ababu", url: "https://www.ababu.cz" },
     { name: "Triple Fingers", url: "https://triplefingers.sk" },
+    { name: "Dětská akademie Madlenka", url: "https://www.centrum-madlenka.cz" },
     { name: "got2b", url: "" },
     { name: "MOREAU AGRI", url: "https://www.moreauagri.cz" },
     { name: "Gepard Express", url: "https://uzkokolejky.cz" },

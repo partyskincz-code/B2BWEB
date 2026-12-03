@@ -85,11 +85,19 @@ const data: Prilezitost = {
     {
       "q": "Můžeme použít kresbu od dětí?",
       "a": "Ano a je to náš oblíbený typ zakázky. Stačí kresbu vyfotit nebo naskenovat, grafik ji připraví pro tisk a pošleme vizualizaci ke schválení."
+    },
+    {
+      "q": "Odebírají od vás tetovačky i dětské herny a centra k dalšímu prodeji?",
+      "a": "Ano. Dětské herny, kavárny a rodinná centra od nás berou archy ve velkoobchodním množství. Prodávají je u recepce a zároveň je rozdávají dětem z kurzů jako odměnu, takže jeden odběr pokryje obojí. Takhle s nimi pracuje třeba Dětská akademie Madlenka v Českých Budějovicích. Nemáme minimální odběrové množství, dá se začít v malém a přiobjednat podle toho, jak se prodává."
     }
   ],
   "ctaTitul": "Chystáte akci pro děti?",
   "ctaText": "Napište nám počet dětí a téma akce. Připravíme návrh i kalkulaci do 24 hodin.",
   "souvisejici": [
+    {
+      "href": "/tetovacky-pro-detske-herny",
+      "label": "Tetovačky pro dětské herny a centra"
+    },
     {
       "href": "/tetovacky-na-firemni-event",
       "label": "Tetovačky na firemní event"
@@ -147,6 +155,14 @@ const faqSchema = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ano a je to náš oblíbený typ zakázky. Stačí kresbu vyfotit nebo naskenovat, grafik ji připraví pro tisk a pošleme vizualizaci ke schválení."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Odebírají od vás tetovačky i dětské herny a centra k dalšímu prodeji?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ano. Dětské herny, kavárny a rodinná centra od nás berou archy ve velkoobchodním množství. Prodávají je u recepce a zároveň je rozdávají dětem z kurzů jako odměnu, takže jeden odběr pokryje obojí. Takhle s nimi pracuje třeba Dětská akademie Madlenka v Českých Budějovicích. Nemáme minimální odběrové množství, dá se začít v malém a přiobjednat podle toho, jak se prodává."
       }
     }
   ]

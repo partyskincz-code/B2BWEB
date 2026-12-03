@@ -13,6 +13,7 @@ import {
   Music,
   GraduationCap,
   Store,
+  Baby,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import FloatingStars from "@/components/FloatingStars";
@@ -602,6 +603,30 @@ export default function ProduktyPage() {
           ? ["Detské certifikované tetovačky", "Samolepky pre odmeny", "Pohľadnice z výletov"]
           : ["Dětské certifikované tetovačky", "Samolepky pro odměny", "Pohlednice z výletů"],
       image: "https://images.unsplash.com/photo-1594708767771-a5d9e239b7f9?w=600&q=80",
+    },
+    {
+      id: "herny",
+      odkaz: "/tetovacky-pro-detske-herny",
+      icon: Baby,
+      title:
+        lang === "en"
+          ? "Play centres, cafés & family clubs"
+          : lang === "sk"
+          ? "Detské herne, kaviarne a centrá"
+          : "Dětské herny, kavárny a centra",
+      intro:
+        lang === "en"
+          ? "Places where children spend the afternoon use tattoo sheets two ways at once: as a small reward for the kids and as something to sell at the counter. Dětská akademie Madlenka in České Budějovice does exactly that, the sheets go out as a gift to children from the courses and sell at reception at the same time, for example into St Nicholas gift bags before Christmas."
+          : lang === "sk"
+          ? "Miesta, kde deti trávia popoludnia, využívajú archy tetovačiek rovno dvoma spôsobmi: ako malú odmenu pre deti a zároveň ako tovar na predaj pri pulte. Presne tak to robí Detská akadémia Madlenka v Českých Budějoviciach, archy rozdáva deťom z kurzov a súčasne ich predáva na recepcii, napríklad do mikulášskych balíčkov pred Vianocami."
+          : "Místa, kde děti tráví odpoledne, využívají archy tetovaček rovnou dvěma způsoby: jako malou odměnu pro děti a zároveň jako zboží k prodeji u pultu. Přesně tak to dělá Dětská akademie Madlenka v Českých Budějovicích, archy rozdává dětem z kurzů a současně je prodává u recepce, třeba do mikulášských balíčků před Vánocemi.",
+      products:
+        lang === "en"
+          ? ["Certified tattoos safe for children from age 3", "Sheets for resale at the counter", "Rewards for courses and birthday parties", "Seasonal motifs for Christmas and Easter"]
+          : lang === "sk"
+          ? ["Certifikované tetovačky bezpečné pre deti od 3 rokov", "Archy na predaj pri pulte", "Odmeny do kurzov a na detské oslavy", "Sezónne motívy na Vianoce a Veľkú noc"]
+          : ["Certifikované tetovačky bezpečné pro děti od 3 let", "Archy k prodeji u pultu", "Odměny do kurzů a na dětské oslavy", "Sezónní motivy na Vánoce a Velikonoce"],
+      image: "/realizace-detske-prebal-a6.jpg",
     },
     {
       id: "obchody",
