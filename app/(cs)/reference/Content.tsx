@@ -31,6 +31,32 @@ function FadeUp({
   );
 }
 
+// Zvýrazní v citaci přesně zadané fráze. Text citace se nijak nemění, jen se část
+// obalí do <strong>; když se fráze v textu nenajde, prostě se nic nezvýrazní.
+function zvyraznitFraze(text: string, fraze?: string[]) {
+  if (!fraze || !fraze.length) return text;
+  const platne = fraze.filter((f) => f && text.includes(f));
+  if (!platne.length) return text;
+  let casti: (string | { zvyraznit: string })[] = [text];
+  for (const f of platne) {
+    const dalsi: (string | { zvyraznit: string })[] = [];
+    for (const cast of casti) {
+      if (typeof cast !== "string") { dalsi.push(cast); continue; }
+      const kusy = cast.split(f);
+      kusy.forEach((kus, i) => {
+        if (i > 0) dalsi.push({ zvyraznit: f });
+        if (kus) dalsi.push(kus);
+      });
+    }
+    casti = dalsi;
+  }
+  return casti.map((cast, i) =>
+    typeof cast === "string"
+      ? <span key={i}>{cast}</span>
+      : <strong key={i} className="font-semibold text-brand-secondary">{cast.zvyraznit}</strong>
+  );
+}
+
 export default function ReferencePage() {
   const { lang } = useLanguage();
   const href = (path: string) => lang === "cs" ? path : `/${lang}${path}`;
@@ -82,6 +108,17 @@ export default function ReferencePage() {
       website: "https://www.aquacentrum-teplice.cz",
       logo: "/logo-aquacentrum.png",
       initials: "AT",
+    },
+    {
+      text: "Tetovačky sú kvalitne spracované a výsledok na koži vyzerá super, prenášajú sa veľmi ľahko a pohodlne a držia výborne. Komunikácia je od začiatku veľmi zrozumiteľná, rýchla a príjemná. Oceňujem aj ekologické balenie zásielky a expresné dodanie. Nemám čo vytknúť, určite sa k PartySkin vrátim, odporúčam všetkými desiatimi.",
+      textShort: "Komunikácia je od začiatku veľmi zrozumiteľná, rýchla a príjemná. Nemám čo vytknúť, odporúčam všetkými desiatimi.",
+      zvyraznit: ["prenášajú sa veľmi ľahko a pohodlne", "držia výborne"],
+      author: "Dominika Šikulíncová",
+      org: "Triple Fingers",
+      orgFull: "Triple Fingers, archy A5 s vlastní grafikou, Slovensko",
+      website: "https://triplefingers.sk",
+      logo: "/logo-triple-fingers.png",
+      initials: "TF",
     },
     {
       text: "Spolupráce byla od začátku do konce naprosto profesionální – trpělivost při zapracování připomínek, ochota i rychlá komunikace. Spolehlivého partnera pro zakázková dočasná tetování můžeme s čistým svědomím doporučit.",
@@ -187,6 +224,7 @@ export default function ReferencePage() {
   const klienti = [
     { name: "FURIOSA®", url: "https://furiosa.cz" },
     { name: "Ababu", url: "https://www.ababu.cz" },
+    { name: "Triple Fingers", url: "https://triplefingers.sk" },
     { name: "got2b", url: "" },
     { name: "MOREAU AGRI", url: "https://www.moreauagri.cz" },
     { name: "Gepard Express", url: "https://uzkokolejky.cz" },
@@ -412,7 +450,10 @@ export default function ReferencePage() {
                     </div>
                   )}
 
-                  <blockquote className="text-gray-600 leading-relaxed mb-6 flex-1">&bdquo;{r.text}&ldquo;</blockquote>
+                  <blockquote className="text-gray-600 leading-relaxed mb-6 flex-1">
+                    <span className="sm:hidden">&bdquo;{zvyraznitFraze("textShort" in r && r.textShort ? r.textShort : r.text, "zvyraznit" in r ? r.zvyraznit : undefined)}&ldquo;</span>
+                    <span className="hidden sm:inline">&bdquo;{zvyraznitFraze(r.text, "zvyraznit" in r ? r.zvyraznit : undefined)}&ldquo;</span>
+                  </blockquote>
 
                   {"fotky" in r && r.fotky && (
                     <div className="mb-6 flex gap-2 lg:hidden">
