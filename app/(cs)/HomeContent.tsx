@@ -1198,6 +1198,9 @@ function QuickContactForm() {
       </div>
 
       <label className="sr-only" htmlFor="quick-message">{t("form.message")}</label>
+      {/* Odkaz na podklady: tiskova data byvaji desitky MB, takze se nenahravaji, posila se odkaz. */}
+      <input id="quick-artwork" name="Odkaz na podklady" type="text" inputMode="url" placeholder={t("form.artwork")} className="input-field text-sm" />
+
       <textarea id="quick-message" name="Popis zameru" placeholder={t("form.message")} rows={3} required className="input-field text-sm resize-none" />
       <p className="text-gray-400 text-xs -mt-1">{t("form.message.hint")}</p>
 

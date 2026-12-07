@@ -503,7 +503,8 @@ export default function KontaktPage() {
             </label>
             <input
               id="contact-artwork"
-              type="url"
+              type="text"
+              inputMode="url"
               name="Odkaz na podklady"
               placeholder={
                 lang === "en"
