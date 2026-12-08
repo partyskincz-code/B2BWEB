@@ -7,9 +7,20 @@ import { trackMetaEvent } from "@/components/MetaPixel";
 const WEB3FORMS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "a2615ddf-cd67-44d7-8c12-0f7a731dd88b";
 
+/** Web3Forms bere jedinou přílohu do 5 MB. Větší podklady patří do pole s odkazem. */
+export const MAX_PRILOHA_MB = 5;
+/** Rozpoznávací značka, ať formulář umí ukázat konkrétní hlášku místo obecné chyby. */
+export const PRILOHA_PRILIS_VELKA = "PRILOHA_PRILIS_VELKA";
+
 export async function submitInquiry(form: HTMLFormElement, lang: Lang, source: string, extra?: Record<string, string>) {
   if (!WEB3FORMS_KEY) throw new Error("Missing NEXT_PUBLIC_WEB3FORMS_KEY");
   const data = new FormData(form);
+  for (const value of data.values()) {
+    if (value instanceof File && value.size > MAX_PRILOHA_MB * 1024 * 1024) {
+      trackEvent("inquiry_attachment_too_big", { source, lang });
+      throw new Error(PRILOHA_PRILIS_VELKA);
+    }
+  }
   data.append("access_key", WEB3FORMS_KEY);
   data.append("from_name", "makethemoment.cz");
   data.append("subject", `Nová poptávka z webu – ${source}`);

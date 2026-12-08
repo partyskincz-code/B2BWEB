@@ -18,7 +18,7 @@ import {
   Send,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { submitInquiry } from "@/lib/inquiry";
+import { submitInquiry, MAX_PRILOHA_MB, PRILOHA_PRILIS_VELKA } from "@/lib/inquiry";
 import { trackEvent } from "@/lib/analytics";
 
 const UTM_B2C = "?utm_source=makethemoment&utm_medium=referral&utm_campaign=b2c";
@@ -183,6 +183,13 @@ export default function KontaktPage() {
         ? "Dopyt sa nepodarilo odoslať. Napíšte nám prosím priamo na objednavky@partyskin.cz."
         : "Poptávku se nepodařilo odeslat. Napište nám prosím přímo na objednavky@partyskin.cz.";
 
+    const tooBigText =
+      lang === "en"
+        ? `The file is larger than ${MAX_PRILOHA_MB} MB. Paste a link to it in the artwork field instead, or email it to objednavky@partyskin.cz.`
+        : lang === "sk"
+        ? `Súbor je väčší než ${MAX_PRILOHA_MB} MB. Vložte naň radšej odkaz do poľa s podkladmi alebo ho pošlite na objednavky@partyskin.cz.`
+        : `Soubor je větší než ${MAX_PRILOHA_MB} MB. Vložte na něj raději odkaz do pole s podklady nebo ho pošlete na objednavky@partyskin.cz.`;
+
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
@@ -199,7 +206,8 @@ export default function KontaktPage() {
         setSubmitted(true);
       } catch (err) {
         console.error("Contact form submit failed:", err);
-        setError(errorText);
+        const velky = err instanceof Error && err.message === PRILOHA_PRILIS_VELKA;
+        setError(velky ? tooBigText : errorText);
       } finally {
         setSending(false);
       }
@@ -519,6 +527,31 @@ export default function KontaktPage() {
                 : lang === "sk"
                 ? "Súbory môžete poslať aj e-mailom na objednavky@partyskin.cz, priradíme ich k vášmu dopytu."
                 : "Soubory můžete poslat i e-mailem na objednavky@partyskin.cz, přiřadíme je k vaší poptávce."}
+            </p>
+          </div>
+
+          {/* Příloha: jeden soubor do 5 MB, což je strop Web3Forms. Na tisková data je pole s odkazem výš. */}
+          <div className="mb-4">
+            <label htmlFor="contact-file" className="block text-sm font-medium text-gray-700 mb-1.5">
+              {lang === "en"
+                ? "Or attach a file"
+                : lang === "sk"
+                ? "Alebo priložte súbor"
+                : "Nebo přiložte soubor"}
+            </label>
+            <input
+              id="contact-file"
+              type="file"
+              name="attachment"
+              accept=".pdf,.png,.jpg,.jpeg,.svg,.ai,.eps,.zip"
+              className="input-field file:mr-3 file:rounded-md file:border-0 file:bg-brand-light file:px-3 file:py-1.5 file:text-sm file:text-brand-secondary"
+            />
+            <p className="text-gray-400 text-xs mt-1.5">
+              {lang === "en"
+                ? `One file up to ${MAX_PRILOHA_MB} MB, for example a logo or a PDF. For print data use the link field above.`
+                : lang === "sk"
+                ? `Jeden súbor do ${MAX_PRILOHA_MB} MB, napríklad logo alebo PDF. Na tlačové dáta použite pole s odkazom vyššie.`
+                : `Jeden soubor do ${MAX_PRILOHA_MB} MB, třeba logo nebo PDF. Na tisková data použijte pole s odkazem výš.`}
             </p>
           </div>
 
