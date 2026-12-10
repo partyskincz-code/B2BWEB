@@ -237,6 +237,16 @@ export default function HomePage() {
       rating: 5,
     },
     {
+      text: "S PartySkin jsme spolupracovali zatím na jedné z našich akcí a byli jsme maximálně spokojeni. Komunikace byla od začátku super, na zprávy reagovali obratem a ochotně vyšli vstříc všem přáním, která jsme měli my i náš klient. Tetovačky na akci fungovaly výborně a návštěvníci z nich byli nadšení. Rádi PartySkin doporučíme dál.",
+      author: "Aneta Petrlíková",
+      org: "EVENT ARENA",
+      orgFull: "EVENT ARENA, eventová agentura, Praha",
+      website: "https://www.eventarena.cz",
+      logo: "/logo-event-arena.png",
+      initials: "EA",
+      rating: 5,
+    },
+    {
       text: "Teď jsme zkoušeli tetovačky na kůži a vypadají fakt naprosto skvěle!",
       author: "Tereza Johnová",
       org: "Ababu",
@@ -360,6 +370,7 @@ export default function HomePage() {
 
   const clientLogos = [
     { name: "FURIOSA®", url: "https://furiosa.cz" },
+    { name: "EVENT ARENA", url: "https://www.eventarena.cz" },
     { name: "Ababu", url: "https://www.ababu.cz" },
     { name: "Aquacentrum Teplice", url: "https://www.aquacentrum-teplice.cz" },
     { name: "Triple Fingers", url: "https://triplefingers.sk" },

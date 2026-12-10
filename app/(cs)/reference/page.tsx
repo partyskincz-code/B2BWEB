@@ -127,6 +127,25 @@ const reviewSchema = {
           "name": "NaZemi"
         }
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Review",
+        "reviewBody": "S PartySkin jsme spolupracovali zatím na jedné z našich akcí a byli jsme maximálně spokojeni. Komunikace byla od začátku super, na zprávy reagovali obratem a ochotně vyšli vstříc všem přáním, která jsme měli my i náš klient. Tetovačky na akci fungovaly výborně a návštěvníci z nich byli nadšení. Rádi PartySkin doporučíme dál.",
+        "author": {
+          "@type": "Person",
+          "name": "Aneta Petrlíková"
+        },
+        "itemReviewed": {
+          "@id": "https://www.makethemoment.cz/#organizace"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EVENT ARENA s.r.o."
+        }
+      }
     }
   ]
 };
