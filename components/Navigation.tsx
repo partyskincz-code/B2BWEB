@@ -31,23 +31,20 @@ export default function Navigation() {
   const hlasky =
     lang === "en"
       ? [
-          "Christmas parties are planned now",
-          "Tattoos with your own punchline",
-          "Book December production by the end of November",
-          "Single tattoos from 3 CZK a piece",
+          "We wish you happy holidays",
+          "We are back at work on 4 January 2027",
+          "Send your inquiry anyway, we will reply as soon as we are back",
         ]
       : lang === "sk"
       ? [
-          "Vianočné večierky sa plánujú teraz",
-          "Tetovačky s vašou vlastnou hláškou",
-          "Vianočné termíny ešte stíhame, ozvite sa",
-          "Kusové tetovačky od 0,15 € za kus",
+          "Prajeme vám krásne sviatky",
+          "Vraciame sa do práce 4. 1. 2027",
+          "Dopyt pokojne pošlite, ozveme sa hneď po návrate",
         ]
       : [
-          "Vánoční večírky se plánují teď",
-          "Tetovačky s vaší vlastní hláškou",
-          "Vánoční termíny ještě stíháme, ozvěte se",
-          "Kusové tetovačky od 3 Kč za kus",
+          "Přejeme vám krásné svátky",
+          "Vracíme se do práce 4. 1. 2027",
+          "Poptávku klidně pošlete, ozveme se hned po návratu",
         ];
 
   const navLinks: { href: string; label: string; extra?: boolean }[] = [
@@ -68,7 +65,7 @@ export default function Navigation() {
   // Zavřený pruh si pamatujeme, ať ho návštěvník nemusí zavírat na každé stránce.
   useEffect(() => {
     try {
-      if (window.localStorage.getItem("mtm-oznameni-vanoce") === "zavreno") setOznameni(false);
+      if (window.localStorage.getItem("mtm-oznameni-svatky-2026") === "zavreno") setOznameni(false);
     } catch {
       /* soukromý režim nebo zablokované úložiště, pruh prostě zůstane */
     }
@@ -77,7 +74,7 @@ export default function Navigation() {
   const zavritOznameni = () => {
     setOznameni(false);
     try {
-      window.localStorage.setItem("mtm-oznameni-vanoce", "zavreno");
+      window.localStorage.setItem("mtm-oznameni-svatky-2026", "zavreno");
     } catch {
       /* nevadí, zavře se aspoň pro tuhle návštěvu */
     }
